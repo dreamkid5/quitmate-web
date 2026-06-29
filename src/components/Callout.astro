@@ -1,0 +1,27 @@
+---
+// Callout: the soft-teal "if you only read one thing" box.
+---
+
+<aside class="callout">
+  <slot />
+</aside>
+
+<style>
+  .callout {
+    background: rgba(59, 178, 166, 0.09);
+    border-left: 3px solid var(--teal);
+    padding: 18px 20px;
+    border-radius: 10px;
+    margin: 22px 0 8px;
+    font-size: 15.5px;
+  }
+  .callout :global(strong:first-child) {
+    color: var(--deep-teal);
+  }
+  .callout :global(p) {
+    margin: 0;
+  }
+  .callout :global(p + p) {
+    margin-top: 14px;
+  }
+</style>

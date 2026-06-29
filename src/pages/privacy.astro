@@ -1,0 +1,258 @@
+---
+import Base from "../layouts/Base.astro";
+import PolicyHeader from "../components/PolicyHeader.astro";
+import Callout from "../components/Callout.astro";
+import Section from "../components/Section.astro";
+import SummaryTable from "../components/SummaryTable.astro";
+
+const effective = "29 June 2026";
+const updated = "29 June 2026";
+const supportEmail = "johnochiengsigwe@gmail.com";
+---
+
+<Base
+  title="Privacy Policy · QuitMate: Recovery Coach"
+  description="Privacy policy for QuitMate: Recovery Coach. Your recovery data stays on your iPhone."
+  crumb="Privacy"
+>
+  <PolicyHeader title="Privacy Policy" effective={effective} updated={updated} />
+
+  <p>
+    This is the privacy policy for <strong>QuitMate: Recovery Coach</strong>
+    (the "app"), an iPhone app that helps people quit addictions. We've written
+    it in plain language because the people using this app deserve clarity,
+    not legalese.
+  </p>
+
+  <Callout>
+    <p>
+      <strong>If you only read one thing, read this:</strong>
+      Your private recovery data never leaves your iPhone. Not your name,
+      what you're quitting, your reasons, your check-ins, your journal, or
+      your relapses. We do not run a server that stores any of it. We do not
+      have analytics. We do not sell or share your data with anyone.
+    </p>
+    <p>
+      The only time your information leaves your device is when you choose
+      to talk to the AI coach. Your message and a short context summary
+      (for example: "Alex, quitting alcohol, day 12") are sent through our
+      server to Anthropic so Claude can reply. Nothing else.
+    </p>
+  </Callout>
+
+  <Section num="1" title="Quick reference" id="quick-reference">
+    <SummaryTable />
+  </Section>
+
+  <Section num="2" title="Who we are" id="who-we-are">
+    <p>
+      QuitMate: Recovery Coach is operated by <strong>John Sigwe</strong>
+      ("we", "us"). You can contact us at
+      <strong><a href={`mailto:${supportEmail}`}>{supportEmail}</a></strong>.
+    </p>
+    <p>
+      We are based in <strong>Kenya</strong>. We process data on your behalf
+      only as described in this policy.
+    </p>
+  </Section>
+
+  <Section num="3" title="What stays on your iPhone (the vast majority of your data)" id="on-device">
+    <p>
+      Almost everything you put into the app is stored as a small file on your
+      iPhone and never sent anywhere by us. That includes:
+    </p>
+    <ul>
+      <li>Your first name</li>
+      <li>The habit you're quitting (e.g. alcohol, nicotine, gambling)</li>
+      <li>Your quit date, best streak, current streak, milestones reached</li>
+      <li>Your reasons for quitting (motivations)</li>
+      <li>Your triggers and warning signs</li>
+      <li>Your goal, pledge, and "letter to your future self"</li>
+      <li>The name and phone number of any supporter you've added</li>
+      <li>Every check-in you log (mood, craving level, triggers, notes)</li>
+      <li>Every slip / relapse you record</li>
+      <li>Your savings goal and amounts saved</li>
+      <li>
+        Community posts you write and hearts you give. The "Community" feature
+        in this version is a local-only prototype: your posts are stored on
+        your phone and are not shared with other users.
+      </li>
+    </ul>
+    <p>
+      This data is in a private container Apple gives the app on your device.
+      We have no way to read it from anywhere else. Uninstalling the app
+      removes it. The app does not currently sync this to iCloud or any other
+      cloud service.
+    </p>
+  </Section>
+
+  <Section num="4" title="What leaves your device (the AI coach)" id="ai-coach">
+    <p>
+      When you send a message in the <strong>AI coach</strong> feature
+      (and only then), the following is sent:
+    </p>
+    <ul>
+      <li>The text of your messages and the coach's replies in that conversation</li>
+      <li>
+        A short context summary built from your profile: your first name, what
+        you're quitting, how many days you've been clean, your best streak,
+        your motivations, your noted triggers, and the number of cravings
+        you've ridden out
+      </li>
+    </ul>
+    <p>Where it goes:</p>
+    <ol>
+      <li>
+        <strong>Over HTTPS to our Cloudflare Worker</strong> (a small server
+        we operate). The server checks an app token, applies rate limits
+        (50 requests per hour per IP address), then forwards the request to
+        Anthropic. We <strong>do not log</strong> the message content.
+        Cloudflare's edge servers process the IP address temporarily for
+        rate-limiting and security; Cloudflare's own privacy policy applies
+        (<a href="https://www.cloudflare.com/privacypolicy/">cloudflare.com/privacypolicy</a>).
+      </li>
+      <li>
+        <strong>Then on to Anthropic</strong> (the maker of Claude, the AI
+        behind the coach). Anthropic processes the message to generate a reply
+        and returns it. Anthropic's API terms govern what they do with it.
+        By default, API requests are not used to train their models. See:
+        <a href="https://www.anthropic.com/legal/privacy">anthropic.com/legal/privacy</a>.
+      </li>
+    </ol>
+    <p>What we want you to know specifically:</p>
+    <ul>
+      <li>The AI coach is <strong>not a doctor or therapist</strong>. It's a supportive companion.</li>
+      <li>We do not store your coach conversations on our server. Anthropic may retain them per their API policy.</li>
+      <li>If you're worried about anything you've typed, you can simply stop using the coach feature; the rest of the app continues to work offline.</li>
+    </ul>
+    <p>
+      If you do not use the AI coach,
+      <strong>no data leaves your iPhone via this app</strong>
+      (other than Apple's normal subscription verification; see §5).
+    </p>
+  </Section>
+
+  <Section num="5" title="Subscriptions (handled by Apple)" id="subscriptions">
+    <p>
+      If you subscribe to Premium, that transaction is handled entirely by
+      Apple via StoreKit. We never see your name, email, payment method, or
+      card details. Apple does, under Apple's privacy policy:
+      <a href="https://www.apple.com/legal/privacy/">apple.com/legal/privacy</a>.
+    </p>
+    <p>
+      The app reads from Apple only whether you currently have an active
+      Premium subscription, so it knows whether to unlock premium features.
+      That status is cached on your iPhone.
+    </p>
+  </Section>
+
+  <Section num="6" title="What we don't collect or do" id="what-we-dont">
+    <p>We want to be clear about this because it's unusual:</p>
+    <ul>
+      <li><span class="no">No</span> analytics SDKs. We don't use Firebase Analytics, Mixpanel, Amplitude, Google Analytics, or anything similar. We don't know how often you open the app, what you tap, or how long you stay.</li>
+      <li><span class="no">No</span> advertising. No ads, no ad networks, no IDFA, no cross-app tracking.</li>
+      <li><span class="no">No</span> third-party trackers of any kind embedded in the app.</li>
+      <li><span class="no">No</span> location data. We do not request or use your location.</li>
+      <li><span class="no">No</span> contacts, photos, microphone, camera, or health data beyond what you explicitly type in.</li>
+      <li><span class="no">No</span> selling or sharing data. We do not sell, rent, or share your data with marketers, data brokers, or any third party other than the service providers strictly required to run the AI coach (Cloudflare and Anthropic), as described in §4.</li>
+      <li><span class="no">No</span> crash reporting / telemetry sent to us. Apple may collect anonymous crash data per your iOS privacy settings; that goes to Apple, not us.</li>
+    </ul>
+  </Section>
+
+  <Section num="7" title="External links" id="external-links">
+    <p>
+      The app shows links to external resources in the <strong>Get help</strong>
+      section (crisis hotlines, treatment locators, peer-support communities
+      like SMART Recovery and AA) and the <strong>Sources & references</strong>
+      section (organizations like the CDC, NHS, NIDA, WHO, Anthropic). When you
+      tap those links, you leave QuitMate and go to those organizations' own
+      websites, governed by their own privacy policies. We have no relationship
+      with them beyond pointing you to public information.
+    </p>
+  </Section>
+
+  <Section num="8" title="How long we keep your data" id="retention">
+    <ul>
+      <li><strong>On your iPhone:</strong> as long as you keep the app installed. The app has a "Reset all data" button in Settings that wipes everything. Uninstalling also removes it.</li>
+      <li><strong>AI coach messages on Anthropic's servers:</strong> governed by Anthropic's policy. By default, API requests are retained for 30 days for safety/abuse review and then deleted. See <a href="https://www.anthropic.com/legal/privacy">anthropic.com/legal/privacy</a>.</li>
+      <li><strong>Subscription records:</strong> held by Apple per their policy.</li>
+      <li><strong>Our Cloudflare proxy:</strong> does not persistently log message contents. IPs are processed transiently for rate-limiting and are not stored beyond a rolling window.</li>
+    </ul>
+  </Section>
+
+  <Section num="9" title="Children" id="children">
+    <p>
+      QuitMate is <strong>not intended for users under 17.</strong>
+      The App Store age rating is 17+ because the app discusses addiction,
+      withdrawal, and recovery topics. We do not knowingly collect personal
+      information from anyone under 13. If you believe a child under 13 has
+      used the app, contact us and we will delete any associated data we hold
+      (which, given §3, is essentially none).
+    </p>
+  </Section>
+
+  <Section num="10" title="Your rights" id="your-rights">
+    <p>
+      Because nearly all your data lives on your own iPhone,
+      <strong>you already have full control of it</strong> at all times:
+    </p>
+    <ul>
+      <li><strong>View it:</strong> open the app. Every screen reflects your stored data.</li>
+      <li><strong>Edit it:</strong> any setting can be changed in More → Setup.</li>
+      <li><strong>Delete it:</strong> More → Reset all data, or uninstall the app.</li>
+    </ul>
+    <p>
+      If you are in the EU / UK (GDPR), California (CCPA), or another
+      jurisdiction with formal data-protection rights, those rights apply.
+      To the extent we hold any personal data about you outside your device
+      (which, as described above, is minimal), you have the right to access,
+      correct, delete, restrict processing of, object to processing of, and
+      port that data. Contact us at the email in §2 and we'll respond within
+      30 days.
+    </p>
+    <p>
+      The legal basis we rely on (GDPR Article 6) for the limited processing
+      described in §4 is <strong>performance of a contract</strong>: you asked
+      the AI coach to reply, and we send the request to do so.
+    </p>
+  </Section>
+
+  <Section num="11" title="Security" id="security">
+    <p>We protect your data with industry-standard measures:</p>
+    <ul>
+      <li>All network traffic uses <strong>HTTPS / TLS</strong>.</li>
+      <li>The API key for Anthropic is stored as an <strong>encrypted secret</strong> on the Cloudflare side, never inside the app binary.</li>
+      <li>Our Cloudflare proxy enforces <strong>per-IP rate limits</strong> and a <strong>shared app token</strong> to deter abuse.</li>
+      <li>Your local data is in iOS's standard app-private container, protected by your device passcode / Face ID / Touch ID.</li>
+    </ul>
+    <p>No system is perfectly secure. If you suspect your data has been compromised, contact us immediately.</p>
+  </Section>
+
+  <Section num="12" title="International transfers" id="international">
+    <p>
+      Our Cloudflare proxy and Anthropic's API run on infrastructure in the
+      United States and other regions. If you use the AI coach from outside
+      the US, your messages cross borders to reach those services. We rely on
+      Cloudflare's and Anthropic's standard contractual clauses for
+      international transfers.
+    </p>
+  </Section>
+
+  <Section num="13" title="Changes to this policy" id="changes">
+    <p>If we change anything material in this policy, we will:</p>
+    <ul>
+      <li>Update the "Last updated" date above</li>
+      <li>Post the new policy at the same public URL</li>
+      <li>Show you a one-time notice in the app the next time you open it (for material changes only)</li>
+    </ul>
+    <p>
+      You should glance at this page from time to time. Your continued use of
+      the app after a change means you accept the updated policy.
+    </p>
+  </Section>
+
+  <Section num="14" title="Contact" id="contact">
+    <p>If you have any questions, concerns, or requests about your privacy, contact us at:</p>
+    <p><strong><a href={`mailto:${supportEmail}`}>{supportEmail}</a></strong></p>
+  </Section>
+</Base>

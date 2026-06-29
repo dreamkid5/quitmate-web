@@ -1,0 +1,70 @@
+---
+// SummaryTable: the quick-reference table at §1.
+// Driven by data, not markup, so it's easy to update later.
+
+interface Row {
+  what: string;
+  where: string;
+  who: string;
+}
+
+const rows: Row[] = [
+  { what: "Your name, habit, quit date, reasons, triggers, pledge, supporter, goal", where: "A file on your iPhone", who: "Just you" },
+  { what: "Your daily check-ins (mood, cravings, notes, triggers)", where: "A file on your iPhone", who: "Just you" },
+  { what: "Your slips / relapses", where: "A file on your iPhone", who: "Just you" },
+  { what: "Letter to your future self", where: "A file on your iPhone", who: "Just you" },
+  { what: "Community posts and hearts", where: "A file on your iPhone (local prototype, not shared with other users)", who: "Just you" },
+  { what: "Reminder / notification times", where: "Your iPhone's notification system", who: "Just you and iOS" },
+  { what: "Messages you type to the AI coach + a short context summary", where: "Sent over HTTPS to our Cloudflare proxy, then to Anthropic to generate a reply", who: "You, our server briefly, Anthropic (see §4)" },
+  { what: "Subscription status (Premium yes/no)", where: "Apple App Store / StoreKit", who: "You, Apple" },
+];
+---
+
+<table class="summary">
+  <thead>
+    <tr><th>What</th><th>Where it's stored</th><th>Who sees it</th></tr>
+  </thead>
+  <tbody>
+    {rows.map((row) => (
+      <tr>
+        <td>{row.what}</td>
+        <td>{row.where}</td>
+        <td>{row.who}</td>
+      </tr>
+    ))}
+  </tbody>
+</table>
+
+<style>
+  .summary {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 20px 0 8px;
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    overflow: hidden;
+    font-size: 14.5px;
+    box-shadow: var(--shadow-sm);
+  }
+  th, td {
+    text-align: left;
+    padding: 13px 15px;
+    vertical-align: top;
+    border-bottom: 1px solid var(--line);
+  }
+  th {
+    background: rgba(31, 110, 102, 0.05);
+    font-weight: 600;
+    color: var(--deep-teal);
+    font-size: 12.5px;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+  }
+  tbody tr:last-child td { border-bottom: 0; }
+  tbody tr:hover { background: rgba(59, 178, 166, 0.04); }
+  @media (max-width: 600px) {
+    .summary { font-size: 13.5px; }
+    th, td { padding: 10px 12px; }
+  }
+</style>

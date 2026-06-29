@@ -1,0 +1,35 @@
+---
+// PolicyHeader: the top of the privacy page — title, dates, intro paragraph.
+
+export interface Props {
+  title: string;
+  effective: string;
+  updated: string;
+}
+
+const { title, effective, updated } = Astro.props;
+---
+
+<header class="policy-header">
+  <h1>{title}</h1>
+  <p class="dates">
+    <strong>Effective:</strong> {effective}
+    <span class="bullet">·</span>
+    <strong>Last updated:</strong> {updated}
+  </p>
+</header>
+
+<style>
+  .policy-header {
+    border-bottom: 1px solid var(--line);
+    padding-bottom: 26px;
+    margin-bottom: 24px;
+  }
+  .dates {
+    color: var(--muted);
+    font-size: 14px;
+    margin: 8px 0 0;
+  }
+  .dates strong { color: var(--ink); font-weight: 600; }
+  .bullet { margin: 0 8px; color: var(--line-strong); }
+</style>

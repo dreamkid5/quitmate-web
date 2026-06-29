@@ -1,0 +1,23 @@
+---
+// Section: a numbered heading + body, with a clickable anchor link.
+// Use:  <Section num="3" title="What stays on your iPhone" id="device-data">
+//         <p>...</p>
+//       </Section>
+
+export interface Props {
+  num: number | string;
+  title: string;
+  id: string;
+}
+
+const { num, title, id } = Astro.props;
+---
+
+<section>
+  <h2 id={id}>
+    <span class="num">§{num}</span>
+    {title}
+    <a href={`#${id}`} class="anchor" aria-label={`Link to section ${num}`}>#</a>
+  </h2>
+  <slot />
+</section>

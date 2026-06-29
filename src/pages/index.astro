@@ -1,0 +1,106 @@
+---
+// Root page — a friendly landing that points at the privacy policy.
+// Easy to replace with a full marketing page later; the components and
+// layout it would use already exist.
+
+import Base from "../layouts/Base.astro";
+---
+
+<Base
+  title="QuitMate: Recovery Coach"
+  description="An iPhone app that helps people quit addictions, with an AI recovery coach."
+>
+  <section class="hero">
+    <div class="brand">
+      <span class="dot" aria-hidden="true"></span>
+      <span class="brand-name">QuitMate: Recovery Coach</span>
+    </div>
+    <h1>Quit anything, one day at a time.</h1>
+    <p class="lede">
+      An iPhone app for people in recovery from addiction. A live AI coach,
+      coping toolkit, daily check-ins, milestone tracking, and a quit roadmap,
+      all in one calm place.
+    </p>
+    <div class="links">
+      <a href={`${import.meta.env.BASE_URL}privacy`} class="primary">Privacy policy →</a>
+      <a href="mailto:johnochiengsigwe@gmail.com" class="secondary">Contact support</a>
+    </div>
+    <p class="footnote">
+      The app is currently in development. Once it ships on the App Store,
+      this page will become its full landing site.
+    </p>
+  </section>
+</Base>
+
+<style>
+  .hero {
+    padding-top: 32px;
+    max-width: 560px;
+  }
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-weight: 600;
+    color: var(--deep-teal);
+    margin-bottom: 22px;
+  }
+  .brand .dot {
+    width: 26px; height: 26px;
+    border-radius: 8px;
+    background: linear-gradient(135deg, var(--teal), var(--deep-teal));
+    box-shadow: 0 4px 12px rgba(31, 110, 102, 0.25);
+  }
+  .brand-name { font-size: 15px; }
+  h1 {
+    font-size: 38px;
+    line-height: 1.15;
+    letter-spacing: -0.02em;
+    margin: 0 0 14px;
+  }
+  .lede {
+    font-size: 17px;
+    color: var(--muted);
+    margin-bottom: 26px;
+  }
+  .links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin: 20px 0 30px;
+  }
+  .links a {
+    border: 0;
+    display: inline-block;
+    padding: 11px 18px;
+    border-radius: 999px;
+    font-size: 14px;
+    font-weight: 600;
+    transition: transform 0.12s ease, box-shadow 0.12s ease;
+  }
+  .links a.primary {
+    background: var(--teal);
+    color: #fff;
+    box-shadow: 0 4px 14px rgba(59, 178, 166, 0.35);
+  }
+  .links a.primary:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 6px 18px rgba(59, 178, 166, 0.4);
+  }
+  .links a.secondary {
+    background: rgba(31, 110, 102, 0.08);
+    color: var(--deep-teal);
+  }
+  .links a.secondary:hover {
+    background: rgba(31, 110, 102, 0.15);
+  }
+  .footnote {
+    font-size: 13px;
+    color: var(--muted);
+    margin-top: 24px;
+  }
+  @media (max-width: 600px) {
+    h1 { font-size: 30px; }
+    .lede { font-size: 15.5px; }
+  }
+</style>

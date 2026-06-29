@@ -1,0 +1,205 @@
+/* QuitMate web — global styles
+   Shared across all pages. Component-specific styles live next to their
+   component files using Astro's scoped <style> blocks. */
+
+:root {
+  --teal: #3BB2A6;
+  --deep-teal: #1F6E66;
+  --mint: #7DD8C5;
+  --ink: #15333a;
+  --ink-soft: #2c3b38;
+  --muted: #5f7570;
+  --line: rgba(0, 0, 0, 0.08);
+  --line-strong: rgba(0, 0, 0, 0.12);
+  --bg: #fafbf9;
+  --card: #ffffff;
+  --warn-bg: #fff4d6;
+  --warn-ink: #7a5a16;
+  --shadow-sm: 0 1px 2px rgba(15, 51, 58, 0.04);
+  --shadow-md: 0 6px 24px rgba(15, 51, 58, 0.06);
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 14px;
+  --max-w: 720px;
+}
+
+* { box-sizing: border-box; }
+
+html {
+  scroll-behavior: smooth;
+}
+
+html, body {
+  margin: 0;
+  padding: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  font-size: 16px;
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+/* Reading progress bar — pinned to the top, fills as you scroll the page.
+   Driven by a tiny inline script in the Base layout. */
+.scroll-progress {
+  position: fixed;
+  top: 0; left: 0;
+  height: 3px;
+  width: 0%;
+  background: linear-gradient(90deg, var(--teal), var(--deep-teal));
+  z-index: 50;
+  transition: width 0.08s linear;
+}
+
+/* Sticky page header — shows the brand mark + page title while scrolling. */
+.page-nav {
+  position: sticky;
+  top: 0;
+  background: rgba(250, 251, 249, 0.85);
+  backdrop-filter: saturate(180%) blur(14px);
+  -webkit-backdrop-filter: saturate(180%) blur(14px);
+  border-bottom: 1px solid var(--line);
+  z-index: 40;
+}
+.page-nav-inner {
+  max-width: var(--max-w);
+  margin: 0 auto;
+  padding: 12px 24px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--deep-teal);
+}
+.page-nav .dot {
+  width: 22px; height: 22px;
+  border-radius: 7px;
+  background: linear-gradient(135deg, var(--teal), var(--deep-teal));
+  box-shadow: 0 2px 6px rgba(31, 110, 102, 0.25);
+}
+.page-nav .sep { color: var(--line-strong); margin: 0 4px; font-weight: 400; }
+.page-nav .crumb { color: var(--muted); font-weight: 500; }
+
+.wrap {
+  max-width: var(--max-w);
+  margin: 0 auto;
+  padding: 40px 24px 96px;
+}
+
+h1 {
+  font-size: 32px;
+  margin: 0 0 8px;
+  letter-spacing: -0.015em;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+h2 {
+  font-size: 21px;
+  margin: 48px 0 12px;
+  letter-spacing: -0.01em;
+  font-weight: 600;
+  color: var(--ink);
+  scroll-margin-top: 70px;
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+}
+h2 .num {
+  display: inline-block;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--deep-teal);
+  background: rgba(59, 178, 166, 0.12);
+  border-radius: 999px;
+  padding: 3px 10px;
+  letter-spacing: 0.02em;
+}
+h2 .anchor {
+  opacity: 0;
+  text-decoration: none;
+  font-weight: 400;
+  color: var(--muted);
+  transition: opacity 0.15s ease;
+  font-size: 16px;
+}
+h2:hover .anchor { opacity: 1; }
+
+h3 {
+  font-size: 16px;
+  margin: 24px 0 8px;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+p { margin: 12px 0; }
+
+ul, ol { padding-left: 24px; }
+li { margin: 7px 0; }
+
+strong { font-weight: 600; }
+
+a {
+  color: var(--teal);
+  text-decoration: none;
+  border-bottom: 1px solid rgba(59, 178, 166, 0.3);
+  transition: border-color 0.15s ease;
+}
+a:hover { border-bottom-color: var(--teal); }
+
+code {
+  background: rgba(31, 110, 102, 0.10);
+  color: var(--deep-teal);
+  padding: 1px 6px;
+  border-radius: 4px;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 13.5px;
+}
+
+.no {
+  color: #b8423b;
+  font-weight: 600;
+}
+
+footer.page-footer {
+  margin-top: 72px;
+  padding-top: 28px;
+  border-top: 1px solid var(--line);
+  color: var(--muted);
+  font-size: 13px;
+  text-align: center;
+}
+footer.page-footer .brand-mark {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 600;
+  color: var(--deep-teal);
+}
+footer.page-footer .brand-mark .dot {
+  width: 18px; height: 18px;
+  border-radius: 5px;
+  background: linear-gradient(135deg, var(--teal), var(--deep-teal));
+}
+
+/* Mobile */
+@media (max-width: 600px) {
+  .wrap { padding: 24px 18px 64px; }
+  .page-nav-inner { padding: 10px 18px; font-size: 13px; }
+  h1 { font-size: 26px; }
+  h2 { font-size: 19px; margin: 38px 0 10px; gap: 8px; }
+}
+
+/* Print */
+@media print {
+  html, body { background: #fff; color: #000; font-size: 11pt; }
+  .wrap { max-width: 100%; padding: 0; }
+  .page-nav, .scroll-progress { display: none; }
+  a { color: #000; border-bottom: none; }
+  a::after { content: " (" attr(href) ")"; font-size: 9pt; color: #555; }
+  h2 { page-break-after: avoid; }
+  h2 .anchor { display: none; }
+}
